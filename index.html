@@ -2,13 +2,14 @@
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <script src="js/app.js" type="module" defer></script>
     <title>Kirjautumislomake</title>
 </head>
 <body>
     <h1 id="otsikko">Kirjautumislomake</h1>
     <p id="kuvaus">Kirjautumislomake käyttäjätarinoiden perusteella</p>
-    <form id="kyselylomake">
+    <form id="kyselylomake" novalidate>
         <label for="nimi" id="nimisyotto">Nimi</label>
         <input type="text" name="nimi" id="nimi" autocomplete required minlength="2" placeholder="Esim. Matti Mikalainen">
         <label for="email" id="emailsyotto">Sähköposti</label>
