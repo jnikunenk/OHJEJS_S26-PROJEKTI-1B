@@ -11,12 +11,12 @@
     --lomakkeen-taustavari: #343c49;
     
     /* Tekstit */
-    --tekstivari: #edf0f4;
-    --otsikkovari: #ffffff;
+    --tekstivari: #758ba7;
+    --otsikkovari: #727a81;
     --toissijainen-teksti: #aeb8c5;
 
     /* Korostusvärit */
-    --korostusvari: #ff8a70;
+    --korostusvari: #70ffea;
     --korostusvari-hover: #ed725c;
     --toinen-korostusvari: #62d6c5;
 
@@ -30,7 +30,7 @@
 
     /* Kentät */
     --kenttien-taustavari: #29323e;
-    --kenttien-tekstivari: #edf0f4;
+    --kenttien-tekstivari: #6a8ab4;
     --kenttien-reunusvari: #586779;
 
 }
@@ -69,6 +69,7 @@ body {
 
 #otsikko {
     color: var(--otsikkovari);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     font-size: 30px;
     margin-bottom: 8px;
 }
