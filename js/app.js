@@ -76,6 +76,7 @@ function validateForm() {
 
     Object.values(fields).forEach(field => {
         if (field && field.willValidate && !field.checkValidity()) {
+            field.classList.add("invalid");
             errors.push(field.validationMessage);
         }
     });
@@ -92,6 +93,10 @@ function handleSubmit(event) {
     event.preventDefault();
 
     clearMessage();
+    Object.values(fields).forEach(field => {
+        field.classList.remove("invalid");
+    });
+
 
     const validationResult = validateForm();
 
@@ -111,3 +116,28 @@ function handleSubmit(event) {
 }
 
 form.addEventListener("submit", handleSubmit);
+
+fields.name.addEventListener("input", () => {
+    validateName();
+
+    if (fields.name.checkValidity()) {
+        fields.name.classList.remove("invalid");
+    }
+});
+
+fields.email.addEventListener("input", () => {
+    validateEmail();
+
+    if (fields.email.checkValidity()) {
+        fields.email.classList.remove("invalid");
+    }
+});
+
+fields.age.addEventListener("input", () => {
+    validateAge();
+
+    fields.age.classList.toggle(
+        "invalid",
+        !fields.age.checkValidity()
+    );
+});
