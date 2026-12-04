@@ -32,6 +32,12 @@ export function showMessage(message, isError = false) {
     messageElement.textContent = Array.isArray(message)
         ? message.join("\n")
         : message;
+
+    if (isError) {
+        messageElement.classList.add("virheteksti");
+    } else {
+        messageElement.classList.add("onnistumisteksti");
+    }
 };
 
 // Tyhjennetään viesti
@@ -40,5 +46,7 @@ export function clearMessage() {
 
     if (messageElement) {
         messageElement.textContent = "";
+        messageElement.classList.remove("virheteksti");
+        messageElement.classList.remove("onnistumisteksti");
     }
 };
