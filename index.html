@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">    
-    <script src="js/app.js" type="module" defer></script>
+    <script src="js/app.js" type="module"></script>
     <title>Kirjautumislomake</title>
     <link rel="stylesheet" href="css/style.css"> <!-- Villen lisäys -->
 </head>
@@ -15,9 +15,9 @@
     <main class="sivu">
         <form id="kyselylomake" class="lomake" novalidate>
             <label for="nimi" id="nimisyotto" class="kentta-otsikko">Nimi</label>
-            <input type="text" name="nimi" id="nimi" class="kentta" autocomplete required minlength="2" placeholder="Esim. Matti Meikäläinen">
+            <input type="text" name="nimi" id="nimi" class="kentta" autocomplete="name" required minlength="2" placeholder="Esim. Matti Meikäläinen">
             <label for="email" id="emailsyotto" class="kentta-otsikko">Sähköposti</label>
-            <input type="email" name="email" id="email" class="kentta" autocomplete required  max="150" placeholder="matti.meikalainen@example.com">
+            <input type="email" name="email" id="email" class="kentta" autocomplete="email" required placeholder="matti.meikalainen@example.com">
             <label for="ika" id="ikasyotot" class="kentta-otsikko">Ikä</label>
             <input type="number" name="ika" id="ika" class="kentta" required min="1" max="150" placeholder="Esim. 18">
             <label for="pudotus" class="kentta-otsikko"></label>
