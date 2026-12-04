@@ -33,6 +33,10 @@
     --kenttien-tekstivari: #6a8ab4;
     --kenttien-reunusvari: #586779;
 
+    /* Viestien taustavärit */
+    --virhetausta: rgba(255, 114, 127, 0.1);
+    --onnistumistausta: rgba(21, 184, 116, 0.1);
+
 }
 
 /* ==================================
@@ -271,6 +275,50 @@ fieldset input[type="radio"] {
 label[for="lisakommentti"] {
     display: block;
     margin-top: 20px;
+}
+
+/* ==================================
+   VIRHE- JA ONNISTUMISVIESTIT
+================================== */
+
+/* Viestien yhteinen ulkoasu */
+#viesti {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Virheviesti */
+#viesti.virheteksti {
+    color: var(--virhevari);
+    background-color: var(--virhetausta);
+    border: 1px solid var(--virhevari);
+}
+
+/* Onnistumisviesti */
+#viesti.onnistumisteksti {
+    color: var(--onnistumisvari);
+    background-color: var(--onnistumistausta);
+    border: 1px solid var(--onnistumisvari);
+}
+
+/* Piilotetaan tyhjä viesti */
+#viesti:empty {
+    display: none;
+}
+
+.invalid {
+    border-color: var(--virhevari);
+    box-shadow: 0 0 0 2px rgba(255, 114, 127, 0.15);
+}
+
+.invalid:focus {
+    border-color: var(--virhevari);
+    box-shadow: 0 0 0 3px rgba(255, 114, 127, 0.2);
 }
 
 /* ==================================
