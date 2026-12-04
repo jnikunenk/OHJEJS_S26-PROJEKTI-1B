@@ -1,0 +1,107 @@
+import {
+    clearMessage,
+    getFormElements,
+    showMessage,
+} from './ui.js';
+
+// Haetaan lomakkeen elementit
+const fields = getFormElements();
+const form = fields.form;
+
+// Tarkistetaan sähköpostiosoitteen muoto
+function emailIsValid(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// Tarkistetaan sähköpostiosoite
+function validateEmail() {
+    fields.email.setCustomValidity("");
+
+    const email = fields.email.value.trim();
+
+    if (email === "") {
+        fields.email.setCustomValidity("Anna sähköpostiosoitteesi.");
+    } else if (fields.email.validity.typeMismatch || !emailIsValid(email)) {
+        fields.email.setCustomValidity("Anna oikea sähköpostiosoitteesi.");
+    }
+
+    return fields.email.checkValidity();
+}
+
+// Tarkistetaan nimi
+function validateName() {
+    fields.name.setCustomValidity("");
+
+    const name = fields.name.value.trim();
+
+    if (name === "") {
+        fields.name.setCustomValidity("Anna nimesi.");
+    } else if (name.length < fields.name.minLength) {
+        fields.name.setCustomValidity(
+            `Nimen täytyy sisältää vähintään ${fields.name.minLength} merkkiä.`
+        );
+    }
+
+    return fields.name.checkValidity();
+}
+
+// Tarkistetaan ikä
+function validateAge() {
+    fields.age.setCustomValidity("");
+
+    if (fields.age.validity.badInput) {
+        fields.age.setCustomValidity("Anna kelvollinen numero.");
+    } else if (fields.age.value === "") {
+        fields.age.setCustomValidity("Anna ikäsi.");
+    } else if (fields.age.validity.rangeUnderflow) {
+        fields.age.setCustomValidity(
+            `Iän täytyy olla vähintään ${fields.age.min}.`
+        );
+    } else if (fields.age.validity.rangeOverflow) {
+        fields.age.setCustomValidity(
+            `Iän täytyy olla enintään ${fields.age.max}.`
+        );
+    }
+
+    return fields.age.checkValidity();
+}
+
+// Tarkistetaan koko lomake
+function validateForm() {
+    validateName();
+    validateEmail();
+    validateAge();
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+    }
+
+    return true;
+}
+
+// Käsitellään lomakkeen lähetys
+function handleSubmit(event) {
+    event.preventDefault();
+
+    clearMessage();
+
+    if (!validateForm()) {
+        showMessage(
+            ["Tarkista lomakkeen tiedot.", "Sähköpostiosoite ei ole kelvollinen."],
+            true
+        );
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    const submittedData = [...formData.entries()];
+
+    showMessage("Lomake lähetetty onnistuneesti!");
+
+    // Tyhjennetään lomake
+    form.reset();
+}
+
+form.addEventListener("submit", handleSubmit);
