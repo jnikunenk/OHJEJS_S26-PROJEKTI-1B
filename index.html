@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirjautumislomake</title>
+</head>
+<body>
+    <h1 id="otsikko">Kirjautumislomake</h1>
+    <p id="kuvaus">Kirjautumislomake käyttäjätarinoiden perusteella</p>
+    <form id="kyselylomake">
+        <label for="nimi" id="nimisyotto">Nimi</label>
+        <input type="text" name="nimi" id="nimi" autocomplete required minlength="2" placeholder="Esim. Matti Mikalainen">
+        <label for="email" id="emailsyotto">Sähköposti</label>
+        <input type="email" name="email" id="email" autocomplete required  max="150" placeholder="matti.meikalainen@example.com">
+        <label for="ika" id="ikasyotot">Ikä</label>
+        <input type="number" name="ika" id="ika" required min="1" max="150" placeholder="Esim. 18">
+        <label for="pudotus"></label>
+        <select name="pudotus" id="pudotus">
+            <option>Vaihtoehto A</option>
+            <option>Vaihtoehto B</option>
+            <option>Vaihtoehto C</option>
+        </select>
+        <fieldset>
+            <legend>Radio 1</legend>
+            <label for="radio-1-a">A</label>
+            <input type="radio" name="radio-1" id="radio-1-a" value="A">
+            <label for="radio-1-b">B</label>
+            <input type="radio" name="radio-1" id="radio-1-b" value="B">
+            <label for="radio-1-c">C</label>
+            <input type="radio" name="radio-1" id="radio-1-c" value="C">
+        </fieldset>
+        <fieldset>
+            <legend>Radio 2</legend>
+            <label for="radio-2-a">A</label>
+            <input type="radio" name="radio-2" id="radio-2-a" value="A">
+            <label for="radio-2-b">B</label>
+            <input type="radio" name="radio-2" id="radio-2-b" value="B">
+            <label for="radio-2-c">C</label>
+            <input type="radio" name="radio-2" id="radio-2-c" value="C">
+        </fieldset>
+        <label for="valinta-1">Valinta 1</label>
+        <input type="checkbox" name="valinta-1" id="valinta-1" value="valinta-1">
+        <label for="valinta-2">Valinta 2</label>
+        <input type="checkbox" name="valinta-2" id="valinta-2" value="valinta-2">
+        <label for="lisakommentti">Lisäkommentti</label>
+        <textarea name="lisakommentti" id="lisakommentti"></textarea>
+        <input type="submit" id="laheta" value="Lähetä">
+    </form>
+</body>
+</html>
