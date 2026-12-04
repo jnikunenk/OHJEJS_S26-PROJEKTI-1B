@@ -17,7 +17,7 @@
 
     /* Korostusvärit */
     --korostusvari: #70ffea;
-    --korostusvari-hover: #ed725c;
+    --korostusvari-hover: #789be6;
     --toinen-korostusvari: #62d6c5;
 
     /* Reunukset ja palautteet */
@@ -181,13 +181,6 @@ fieldset {
     margin-bottom: 20px;
 }
 
-.valintavaihtoehto {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 5px 12px 5px 0;
-}
-
 input[type="radio"],
 input[type="checkbox"] {
     accent-color: var(--korostusvari);
@@ -244,6 +237,40 @@ input[type="checkbox"] {
     margin-top: 25px;
     color: #6c757d;
     font-size: 13px;
+}
+
+/* ==================================
+   RADIO- JA CHECKBOX-VALINTOJEN TYYLIT
+================================== */
+
+/* Radio-valintojen tekstit */
+fieldset .kentta-otsikko {
+    display: inline;
+    margin: 0 15px 0 0;
+}
+
+/* Radio-painikkeet */
+fieldset input[type="radio"] {
+    vertical-align: middle;
+    margin: 0 5px 0 0;
+}
+
+/* Checkbox-tekstit */
+#kyselylomake > label[for^="valinta-"] {
+    display: inline;
+    margin: 0 15px 0 0;
+}
+
+/* Checkbox-ruudut */
+#kyselylomake input[type="checkbox"] {
+    vertical-align: middle;
+    margin: 0 5px 0 0;
+}
+
+/* Lisää tilaa ennen lisäkommenttia */
+label[for="lisakommentti"] {
+    display: block;
+    margin-top: 20px;
 }
 
 /* ==================================
