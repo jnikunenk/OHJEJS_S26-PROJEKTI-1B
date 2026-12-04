@@ -17,7 +17,7 @@
 
     /* Korostusvärit */
     --korostusvari: #70ffea;
-    --korostusvari-hover: #789be6;
+    --korostusvari-hover: #09d777;
     --toinen-korostusvari: #62d6c5;
 
     /* Reunukset ja palautteet */
@@ -215,7 +215,9 @@ input[type="checkbox"] {
 
 .lahetyspainike,
 #laheta {
-    width: 100%;
+    width: 30%;
+    display: block;
+    margin: 0 auto;
     padding: 13px;
     background-color: var(--onnistumisvari);
     color: white;
@@ -230,6 +232,7 @@ input[type="checkbox"] {
 .lahetyspainike:hover,
 #laheta:hover {
     background-color: var(--korostusvari-hover);
+    transform: scale(1.03);
 }
 
 /* ==================================
