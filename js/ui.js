@@ -32,9 +32,6 @@ export function showMessage(message, isError = false) {
     messageElement.textContent = Array.isArray(message)
         ? message.join("\n")
         : message;
-
-    messageElement.style.whiteSpace = "pre-line";
-    messageElement.style.color = isError ? "red" : "green";
 };
 
 // Tyhjennetään viesti
