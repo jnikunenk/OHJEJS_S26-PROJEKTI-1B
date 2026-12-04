@@ -30,9 +30,10 @@ export function showMessage(message, isError = false) {
     const messageElement = getMessageElement();
 
     messageElement.textContent = Array.isArray(message)
-        ? message.join(" ")
+        ? message.join("\n")
         : message;
 
+    messageElement.style.whiteSpace = "pre-line";
     messageElement.style.color = isError ? "red" : "green";
 };
 

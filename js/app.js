@@ -72,9 +72,16 @@ function validateForm() {
     validateEmail();
     validateAge();
 
-    if (!form.checkValidity()) {
-        form.reportValidity();
-        return false;
+    const errors = [];
+
+    Object.values(fields).forEach(field => {
+        if (field && field.willValidate && !field.checkValidity()) {
+            errors.push(field.validationMessage);
+        }
+    });
+
+    if (errors.length > 0) {
+        return errors;
     }
 
     return true;
@@ -86,11 +93,10 @@ function handleSubmit(event) {
 
     clearMessage();
 
-    if (!validateForm()) {
-        showMessage(
-            ["Tarkista lomakkeen tiedot.", "Sähköpostiosoite ei ole kelvollinen."],
-            true
-        );
+    const validationResult = validateForm();
+
+    if (validationResult !== true) {
+        showMessage(validationResult, true);
         return;
     }
 
